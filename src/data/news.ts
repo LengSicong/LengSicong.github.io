@@ -7,6 +7,11 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "2026-11",
+    body: "We released [GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/): world-action models for generalization, dexterity, and adaptation, with Flora powering the data engine.",
+    highlight: true,
+  },
+  {
     date: "2026-10",
     body: "Introducing [Flora](https://research.nvidia.com/labs/gear/flora/): open models for timestamped action captions and reward signals, powering the robotics data engine for GR00T.",
     highlight: true,

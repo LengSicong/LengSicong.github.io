@@ -8,7 +8,7 @@ import { publications, scholarUrl } from "@/data/publications";
 import { work } from "@/data/experience";
 import { renderInline } from "@/lib/markdown-lite";
 import { withBase } from "@/lib/paths";
-const featureOrder = ["flora", "rynnbrain"];
+const featureOrder = ["gr00t2", "flora", "rynnbrain"];
 const featured = publications
   .filter((p) => p.featured)
   .sort((a, b) => featureOrder.indexOf(a.key!) - featureOrder.indexOf(b.key!));

@@ -1,6 +1,12 @@
 # October 2026 homepage refresh
 
-The homepage highlights Flora and RynnBrain 1.1, in that order, with Vesta and earlier selected work in the compact publication list. The publication archive retains full author lists; Google Scholar is the complete bibliography.
+The homepage highlights GR00T 2, Flora, and RynnBrain 1.1, in that order, with Vesta and earlier selected work in the compact publication list. The publication archive retains the papers' author attribution; Google Scholar is the complete bibliography.
+
+## November 2026: GR00T 2 release
+
+[GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/) leads the featured projects and November news. Its [whitepaper](https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf) uses the corporate author NVIDIA; sections 4.2.4 and C.4 document Flora's role in the data engine. The homepage contribution label reflects that work. Paper, project, and the released Human-1M-100K dataset are linked; code is not linked while the project page lists its availability as December.
+
+The embedded six-second project teaser comes from `https://research.nvidia.com/labs/gear/gr00t-2/assets/video/hero_flip_720.mp4`. It is remuxed without re-encoding, retaining the full video with fast-start metadata. The poster is its frame at 5.5 seconds, showing GR00T 2. This is labeled as a project teaser, distinct from the longer Flora and RynnBrain release videos.
 
 ## Content and sources
 

@@ -19,7 +19,7 @@ export const work: WorkItem[] = [
     orgUrl: "https://research.nvidia.com/labs/gear/",
     period: "May 2026 – Present",
     description:
-      "Building GR00T through robotics data engines and embodied reasoning.",
+      "Building GR00T 2 through robotics data engines (Flora) and embodied reasoning.",
     supervisors: [{ name: "Jim Fan", url: "https://jimfan.me/" }],
   },
   {

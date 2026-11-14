@@ -7,6 +7,7 @@ interface Props {
 }
 const { pub } = Astro.props;
 const links = Object.entries(pub.links ?? {});
+const videoLabel = pub.video?.label ?? `${pub.shortTitle} release video`;
 const names: Record<string, string> = {
   paper: "Paper",
   project: "Project",
@@ -25,11 +26,11 @@ const names: Record<string, string> = {
         playsinline
         preload="none"
         poster={withBase(pub.video.poster)}
-        aria-label={`${pub.shortTitle} release video`}
+        aria-label={videoLabel}
       >
         <source src={withBase(pub.video.src)} type="video/mp4" />
         <a href={withBase(pub.video.src)}>
-          Watch the {pub.shortTitle} release video
+          Watch the {videoLabel}
         </a>
       </video>
     )
@@ -51,7 +52,7 @@ const names: Record<string, string> = {
         >{pub.venue} {pub.year}</span
       >
       <details class="author-details">
-        <summary>All authors</summary><p set:html={renderInline(pub.authors)} />
+        <summary>{pub.authorLabel ?? "All authors"}</summary><p set:html={renderInline(pub.authors)} />
       </details>
     </div>
     <div class="project-links">

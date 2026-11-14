@@ -15,17 +15,45 @@ export type Publication = {
   badges?: string[];
   links?: PaperLinks;
   featured?: boolean;
-  key?: "flora" | "rynnbrain" | "vesta";
+  key?: "gr00t2" | "flora" | "rynnbrain" | "vesta";
   shortTitle?: string;
   summary?: string;
   impact?: string;
   topic?: string;
   authorPreview?: string;
+  authorLabel?: string;
   contribution?: string;
-  video?: { src: string; poster: string };
+  video?: { src: string; poster: string; label?: string };
 };
 
 export const publications: Publication[] = [
+  {
+    key: "gr00t2",
+    shortTitle: "GR00T 2",
+    title:
+      "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+    authors: "NVIDIA",
+    authorLabel: "Team",
+    contribution: "Flora data engine",
+    venue: "Whitepaper",
+    year: 2026,
+    topic: "World-action models",
+    impact: "Learning from human experience to act across robot bodies.",
+    summary:
+      "Jointly predicting future video and actions to transfer skills across embodiments, adapt from a few demonstrations, and control dexterous hands and humanoids.",
+    video: {
+      src: "videos/gr00t2-teaser.mp4",
+      poster: "images/gr00t2-teaser.jpg",
+      label: "GR00T 2 project teaser",
+    },
+    links: {
+      paper:
+        "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
+      project: "https://research.nvidia.com/labs/gear/gr00t-2/",
+      data: "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+    },
+    featured: true,
+  },
   {
     key: "flora",
     shortTitle: "Flora",
@@ -39,7 +67,7 @@ export const publications: Publication[] = [
     topic: "Robotics data engines",
     impact: "Making robot learning scale with experience.",
     summary:
-      "Turning human and robot video into action captions and rewards, so rich supervision can grow with the data.",
+      "Turning human and robot video into action captions and rewards for GR00T 2, so rich supervision can grow with the data.",
     video: {
       src: "videos/flora-release.mp4",
       poster: "images/flora-release.jpg",
