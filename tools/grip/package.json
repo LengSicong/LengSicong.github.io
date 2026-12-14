@@ -1,0 +1,15 @@
+{
+  "name": "sicong-grip-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shuttle": "node --experimental-strip-types export.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0"
+  }
+}

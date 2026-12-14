@@ -8,47 +8,37 @@ interface Props {
   description?: string;
 }
 const { title = site.title, description = site.description } = Astro.props;
-const pageTitle = title === site.title ? site.title : `${title} · ${site.name}`;
-const pagePath =
-  Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") ||
-  "/";
+const pageTitle = title === site.title ? site.title : title + " · " + site.name;
+const pagePath = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, "").length) || "/";
 const canonical = new URL(pagePath, site.url).toString();
+const pages = [
+  ["Research", "#research"],
+  ["Publications", "publications/"],
+  ["Updates", "#news"],
+  ["About", "#experience"],
+  ["Contact", "#contact"],
+];
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" /><meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    />
-    <title>{pageTitle}</title><meta name="description" content={description} />
-    <link rel="canonical" href={canonical} /><link
-      rel="icon"
-      type="image/svg+xml"
-      href={withBase("favicon.svg")}
-    />
-    <meta name="theme-color" content="#f5f2eb" />
-    <meta property="og:type" content="website" /><meta
-      property="og:title"
-      content={pageTitle}
-    />
-    <meta property="og:description" content={description} /><meta
-      property="og:url"
-      content={canonical}
-    />
-    <meta
-      property="og:image"
-      content={new URL("/images/profile.jpg", site.url).toString()}
-    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <meta name="theme-color" content="#faf9f4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/images/profile.jpg", site.url).toString()} />
     <meta name="twitter:card" content="summary" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;550;600;650;700&display=swap"
       rel="stylesheet"
     />
     <meta name="generator" content={Astro.generator} />
@@ -57,19 +47,17 @@ const canonical = new URL(pagePath, site.url).toString();
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="page-width nav-inner" aria-label="Main navigation">
-        <a class="wordmark" href={withBase()} aria-label="Sicong Leng, home"
-          >sl<span aria-hidden="true">.</span></a
-        >
+        <a class="wordmark" href={withBase()} aria-label="Sicong Leng, home">sl<span>.</span></a>
         <div class="nav-links">
-          <a href={`${withBase()}#research`}>Research</a><a
-            href={`${withBase()}#news`}>Updates</a
-          ><a href={`${withBase()}#experience`}>About</a><a
-            class="nav-contact"
-            href={`${withBase()}#contact`}
-            >Contact <span aria-hidden="true">↗</span></a>
+          {pages.map(([label, path]) => (
+            <a href={withBase(path)} aria-current={pagePath === "/" + path ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
         </div>
       </nav>
     </header>
-    <slot /><Footer />
+    <slot />
+    <Footer />
   </body>
 </html>

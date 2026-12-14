@@ -23,7 +23,7 @@ export type Publication = {
   authorPreview?: string;
   authorLabel?: string;
   contribution?: string;
-  video?: { src: string; poster: string; label?: string };
+  video?: { src: string; poster: string; duration: string; label?: string };
 };
 
 export const publications: Publication[] = [
@@ -34,16 +34,17 @@ export const publications: Publication[] = [
       "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
     authors: "NVIDIA",
     authorLabel: "Team",
-    contribution: "Flora data engine",
+    contribution: "Data engine",
     venue: "Whitepaper",
     year: 2026,
     topic: "World-action models",
     impact: "Learning from human experience to act across robot bodies.",
     summary:
-      "Jointly predicting future video and actions to transfer skills across embodiments, adapt from a few demonstrations, and control dexterous hands and humanoids.",
+      "I built the GR00T 2 data engine with the GEAR team. We paired actions with language across human and robot videos so GR00T 2 could learn from both.",
     video: {
       src: "videos/gr00t2-teaser.mp4",
       poster: "images/gr00t2-teaser.jpg",
+      duration: "0:06",
       label: "GR00T 2 project teaser",
     },
     links: {
@@ -67,15 +68,17 @@ export const publications: Publication[] = [
     topic: "Robotics data engines",
     impact: "Making robot learning scale with experience.",
     summary:
-      "Turning human and robot video into action captions and rewards for GR00T 2, so rich supervision can grow with the data.",
+      "I trained models to segment and caption actions in video. Flora’s open models can annotate up to 200,000 hours a day for robot learning and evaluation.",
     video: {
       src: "videos/flora-release.mp4",
       poster: "images/flora-release.jpg",
+      duration: "1:07",
     },
     links: {
       paper:
-        "https://research.nvidia.com/labs/gear/flora/assets/paper/flora.pdf",
+        "https://arxiv.org/abs/2610.31779",
       project: "https://research.nvidia.com/labs/gear/flora/",
+      code: "https://github.com/NVlabs/Flora",
       model: "https://huggingface.co/collections/nvidia/flora",
     },
     featured: true,
@@ -95,10 +98,11 @@ export const publications: Publication[] = [
     topic: "Embodied foundation models",
     impact: "Towards robots that generalize beyond a single task.",
     summary:
-      "Connecting perception, spatial reasoning, and action in a shared foundation for learning across tasks and embodiments.",
+      "RynnBrain connects spatial reasoning to manipulation. Given an instruction, it can locate an object in 3D and predict where a robot should touch it.",
     video: {
       src: "videos/rynnbrain-release.mp4",
-      poster: "images/rynnbrain-release.jpg",
+      poster: "images/rynnbrain-demo.jpg",
+      duration: "2:05",
     },
     links: {
       paper: "https://arxiv.org/abs/2607.17977",
@@ -132,8 +136,8 @@ export const publications: Publication[] = [
   {
     title: "RynnBrain: Open Embodied Foundation Models",
     authors:
-      "Ronghao Dang\\*, Jiayan Guo\\*, Bohan Hou\\*, **Sicong Leng**\\*, Kehan Li\\*, Xin Li\\*, Jiangping Liu\\*, Yunxuan Mao\\*, Zhikai Wang\\*, Yuqian Yuan\\*, Minghao Zhu\\*, Xiao Lin, Yang Bai, Qian Jiang, Yaxi Zhao, Minghua Zeng, Junlong Gao, Yuming Jiang, Jun Cen, Siteng Huang, Liuyi Wang, Wenqiao Zhang, Chengju Liu, Jianfei Yang, Shijian Lu, Deli Zhao",
-    venue: "ArXiv",
+      "Ronghao Dang\\*, Jiayan Guo\\*, Bohan Hou\\*, **Sicong Leng**\\*, Kehan Li\\*, Xin Li\\*, Jiangpin Liu\\*, Yunxuan Mao\\*, Zhikai Wang\\*, Yuqian Yuan\\*, Minghao Zhu\\*, Xiao Lin, Yang Bai, Qian Jiang, Yaxi Zhao, Minghua Zeng, Junlong Gao, Yuming Jiang, Jun Cen, Siteng Huang, Liuyi Wang, Wenqiao Zhang, Chengju Liu, Jianfei Yang, Shijian Lu, Deli Zhao",
+    venue: "arXiv",
     year: 2026,
     links: {
       paper: "https://arxiv.org/abs/2602.14979v1",
@@ -144,13 +148,13 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "MMR1: Enhancing Multimodal Reasoning with Variance-Aware Sampling and Open Resources",
+      "MMR1: Enhancing Multimodal Reasoning with Variance-Aware Sampling",
     authors:
-      "**Sicong Leng**\\*, Jing Wang\\*, Jiaxi Li\\*, Hao Zhang\\*, Zhiqiang Hu, Boqiang Zhang, Yuming Jiang, Hang Zhang, Xin Li, Lidong Bing, Deli Zhao, Wei Lu, Yu Rong, Aixin Sun, Shijian Lu",
-    venue: "CVPR",
+      "**Sicong Leng**\\*, Jing Wang\\*, Jiaxi Li\\*, Hao Zhang\\*, Zhiqiang Hu, Boqiang Zhang, Yuming Jiang, Hang Zhang, Xin Li, Deli Zhao, Wei Lu, Yu Rong, Aixin Sun, Shijian Lu",
+    venue: "CVPR Findings",
     year: 2026,
     links: {
-      paper: "https://arxiv.org/abs/2509.21268",
+      paper: "https://openaccess.thecvf.com/content/CVPR2026F/html/Leng_MMR1_Enhancing_Multimodal_Reasoning_with_Variance-Aware_Sampling_CVPRF_2026_paper.html",
       code: "https://github.com/LengSicong/MMR1",
       data: "https://huggingface.co/MMR1/datasets",
       model: "https://huggingface.co/MMR1/models",
@@ -174,7 +178,7 @@ export const publications: Publication[] = [
       "VideoLLaMA 3: Frontier Multimodal Foundation Models for Image and Video Understanding",
     authors:
       "Boqiang Zhang\\*, Kehan Li\\*, Zesen Cheng\\*, Zhiqiang Hu\\*, Yuqian Yuan\\*, Guanzheng Chen\\*, **Sicong Leng**\\*, Yuming Jiang\\*, Hang Zhang\\*, Xin Li\\*, Peng Jin, Wenqi Zhang, Fan Wang, Lidong Bing, Deli Zhao",
-    venue: "ArXiv",
+    venue: "arXiv",
     year: 2025,
     links: {
       paper: "https://arxiv.org/abs/2501.13106",
@@ -203,9 +207,8 @@ export const publications: Publication[] = [
     venue: "NeurIPS",
     year: 2025,
     links: {
-      paper: "https://arxiv.org/abs/2410.12787",
+      paper: "https://proceedings.neurips.cc/paper_files/paper/2025/hash/9b0b18a77421d45d26c3df5612caefe7-Abstract-Datasets_and_Benchmarks_Track.html",
       code: "https://github.com/DAMO-NLP-SG/CMM",
-      project: "https://cmm-damovl.site",
     },
     featured: false,
   },
@@ -214,7 +217,7 @@ export const publications: Publication[] = [
       "VideoLLaMA 2: Advancing Spatial-Temporal Modeling and Audio Understanding in Video-LLMs",
     authors:
       "Zesen Cheng\\*, **Sicong Leng**\\*, Hang Zhang\\*, Yifei Xin\\*, Xin Li\\*, Guanzheng Chen, Yongxin Zhu, Wenqi Zhang, Ziyang Luo, Deli Zhao, Lidong Bing",
-    venue: "ArXiv",
+    venue: "arXiv",
     year: 2024,
     links: {
       paper: "https://arxiv.org/abs/2406.07476",

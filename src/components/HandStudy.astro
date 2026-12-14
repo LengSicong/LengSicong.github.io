@@ -1,0 +1,206 @@
+---
+import { Image, getImage } from "astro:assets";
+import shuttle from "@/assets/wave-ink.png";
+import Comparison from "@/components/Comparison.astro";
+import { withBase } from "@/lib/paths";
+const poster = await getImage({src: shuttle, width: 1050, format: "webp", quality: 88});
+---
+<div class="hero-art" data-mode="motion" role="group" aria-label="A robotic hand and a shuttlecock">
+  <video class="flight plate" muted loop playsinline preload="none" width="1224" height="816"
+    poster={poster.src} src={withBase("videos/hand-study.mp4")}
+    aria-label="A shuttlecock in ink and 3D, two badminton taps in film and animation, and a robotic hand tossing and catching the shuttlecock."></video>
+  <div class="turntable plate" hidden>
+    <img class="cover" src={withBase("images/grip/14.webp")} alt="A robotic hand holding a shuttlecock between its thumb and index finger." width="1512" height="1008" loading="lazy" />
+    <canvas hidden width="864" height="576" aria-hidden="true"></canvas>
+  </div>
+  <template>
+    <Image class="ink plate" src={shuttle} alt="An ink drawing of a robotic hand holding a shuttlecock." widths={[660, 1050, 1536]} sizes="(max-width: 740px) 90vw, 48vw" quality={88} loading="eager" />
+  </template>
+  <div class="study-controls" hidden>
+    <button class="compare" type="button" aria-haspopup="dialog" aria-controls="grasp-comparison">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="3"/><path d="M12 2v20M8 10l-2 2 2 2M16 10l2 2-2 2"/>
+      </svg>
+      Real ↔ 3D
+    </button>
+    <div class="modes" role="group" aria-label="Inspect the illustration">
+      <button type="button" data-view="motion" aria-pressed="true" title="Play the full sequence">Auto</button>
+      <button type="button" data-view="ink" aria-pressed="false">2D</button>
+      <button type="button" data-view="model" aria-pressed="false">3D</button>
+    </div>
+    <div class="playback">
+      <button type="button" class="flight-toggle" aria-label="Play animation">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path class="play-icon" d="M5 3.7Q5 2.5 6 3.1L16 9.4Q17 10 16 10.6L6 16.9Q5 17.5 5 16.3Z"/>
+          <path class="pause-icon" d="M5 4h3.5v12H5zM12 4h3.5v12H12z"/>
+        </svg>
+      </button>
+      <input class="flight-time" type="range" min="0" max="815" value="0" step="1" aria-label="Animation frame"/>
+    </div>
+    <button type="button" class="rotate" aria-label="Rotate the hand" title="Drag the hand to rotate it">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10c1-2.3 4.5-4 9-4 5 0 9 2 9 5s-4 5-9 5c-4 0-7-1-8.5-3"/><path d="m9 13 3 3-3 3"/>
+      </svg>
+      <span>Drag to rotate</span>
+    </button>
+  </div>
+</div>
+
+<Comparison />
+<script>
+  import { setupStudy } from "@/lib/study";
+  const study = document.querySelector<HTMLElement>(".hero-art");
+  if (study) setupStudy(study);
+</script>
+<style>
+  .hero-art {
+    position: absolute;
+    top: 42.5%;
+    transform: translateY(-50%);
+    left: 54%;
+    width: clamp(48%, calc(50vw - 4%), 69%);
+    aspect-ratio: 3/2;
+  }
+  .plate, .cover, canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-art:is([data-mode="motion"], [data-mode="ink"]) { mix-blend-mode: multiply; }
+  .flight { cursor: pointer; }
+  .hero-art:is([data-scene="pair"], [data-scene="wipe"]) .flight {
+    cursor: zoom-in;
+    mask-image: none;
+  }
+  .hero-art:not([data-mode="motion"]) .playback,
+  .hero-art[data-playing] .play-icon,
+  .hero-art:not([data-playing]) .pause-icon { display: none; }
+  .playback { display: flex; align-items: center; gap: 4px; }
+  .flight-toggle {
+    width: 34px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    border-radius: 50%;
+  }
+  .flight-toggle:hover { color: var(--accent); }
+  .flight-time {
+    --done: 0%;
+    cursor: pointer;
+    margin: 0;
+    appearance: none;
+    width: clamp(64px, 8vw, 140px);
+    height: 32px;
+    background: linear-gradient(to right, var(--accent) var(--done), #c9cebf var(--done)) center / 100% 2px no-repeat;
+  }
+  .flight-time::-webkit-slider-thumb {
+    appearance: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  }
+  .flight-time::-moz-range-thumb {
+    border: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  }
+  /* Continue the film's fade at the crop of the forearm in both still views. */
+  .ink, .turntable {
+    --wrist-fade: linear-gradient(to bottom, black 87%, transparent 99.3%);
+    mask-image: var(--wrist-fade);
+  }
+  .ink { filter: contrast(1.045); }
+  .turntable[role] {
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .turntable[role]:active { cursor: grabbing; }
+  .turntable[role]:focus-visible { outline: 1px dashed var(--accent); outline-offset: -4px; }
+  .turntable > *, .ink { pointer-events: none; }
+  .hero-art [hidden] { display: none; }
+  .hero-art:not([data-mode="model"]) .rotate { display: none; }
+  .study-controls, .modes, .compare, .rotate { display: flex; align-items: center; }
+  .study-controls {
+    position: absolute;
+    bottom: -38px;
+    left: 3%;
+    gap: 15px;
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 500;
+  }
+  .compare {
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 99px;
+    color: var(--paper);
+    background: var(--ink);
+    white-space: nowrap;
+    transition: background .18s;
+  }
+  .compare:hover { background: var(--accent); }
+  .modes {
+    background: var(--paper);
+    border: 1px solid #c9cebf;
+    border-radius: 99px;
+    padding: 3px;
+  }
+  .modes button {
+    min-width: 40px;
+    padding: 7px 9px;
+    border-radius: 99px;
+    color: var(--muted);
+    transition: background .2s, color .2s;
+  }
+  .modes button:hover { color: var(--accent); background: #edf0e6; }
+  .modes button[aria-pressed="true"] { background: #e2e9d9; color: #304925; }
+  .rotate { gap: 5px; padding-block: 9px; color: var(--muted); }
+  .rotate:hover { color: var(--accent); }
+  @media (min-width: 1680px) {
+    .plate { --right-fade: linear-gradient(to right, black 84%, transparent 100%); }
+    .flight { mask-image: var(--right-fade); }
+    .ink, .turntable {
+      mask-image: var(--right-fade), var(--wrist-fade);
+      mask-composite: intersect;
+    }
+    .hero-art { width: min(67%, 786px, calc(50vw - 4%)); }
+  }
+  @media (max-width: 1080px) {
+    .hero-art { top: 45%; left: 59%; width: 49%; }
+    .study-controls { bottom: -36px; gap: 10px; }
+    .rotate span { display: none; }
+  }
+  @media (max-width: 880px) {
+    .hero-art { top: 45%; left: 60%; }
+    .modes button { min-width: 35px; }
+  }
+  @media (max-width: 740px) {
+    .hero-art {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      width: min(100% + var(--gutter), 480px);
+      margin: 16px calc(0px - var(--gutter)) 0 auto;
+    }
+    .study-controls { bottom: -36px; left: 0; gap: 15px; }
+  }
+  @media (min-width: 741px) and (max-width: 1080px), (max-width: 460px) {
+    .study-controls { gap: 7px; }
+    .compare { padding-inline: 11px; gap: 5px; }
+    .modes button { min-width: 32px; padding-inline: 7px; }
+    .playback { gap: 0; }
+    .flight-time { width: 50px; }
+  }
+  @media (min-width: 741px) and (max-width: 890px), (max-width: 389px) {
+    .flight-time { display: none; }
+  }
+  @media (min-width: 741px) and (max-width: 782px), (max-width: 345px) {
+    .compare svg { display: none; }
+    .rotate { display: none; }
+  }
+  @media (max-width: 374px) {
+    .study-controls { gap: 7px; }
+    .rotate { display: none; }
+  }
+</style>

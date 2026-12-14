@@ -8,12 +8,12 @@ export type NewsItem = {
 export const news: NewsItem[] = [
   {
     date: "2026-11",
-    body: "We released [GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/): world-action models for generalization, dexterity, and adaptation, with Flora powering the data engine.",
+    body: "We published the [GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/) whitepaper on learning skills across robot bodies.",
     highlight: true,
   },
   {
     date: "2026-10",
-    body: "Introducing [Flora](https://research.nvidia.com/labs/gear/flora/): open models for timestamped action captions and reward signals, powering the robotics data engine for GR00T.",
+    body: "We open-sourced [Flora](https://research.nvidia.com/labs/gear/flora/), our models for annotating human and robot video.",
     highlight: true,
   },
   {
@@ -34,7 +34,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "2026-02",
-    body: "[MMR1](https://arxiv.org/abs/2509.21268) and [LongVT](https://arxiv.org/abs/2511.20785) accepted by **CVPR 2026**.",
+    body: "[MMR1](https://arxiv.org/abs/2509.21268) was accepted at **CVPR Findings 2026** and [LongVT](https://arxiv.org/abs/2511.20785) at **CVPR 2026**.",
     highlight: true,
   },
   {
@@ -81,7 +81,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "2024-10",
-    body: "CMM has been released! [Project](https://cmm-damovl.site).",
+    body: "We released the [CMM benchmark](https://github.com/DAMO-NLP-SG/CMM) for multimodal hallucinations.",
   },
   {
     date: "2024-09",

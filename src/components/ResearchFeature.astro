@@ -6,63 +6,63 @@ interface Props {
   pub: Publication;
 }
 const { pub } = Astro.props;
-const links = Object.entries(pub.links ?? {});
-const videoLabel = pub.video?.label ?? `${pub.shortTitle} release video`;
 const names: Record<string, string> = {
-  paper: "Paper",
-  project: "Project",
-  code: "Code",
-  data: "Data",
-  model: "Models",
+  paper: "Paper", project: "Project", code: "Code", data: "Data", model: "Models",
 };
+const video = pub.video;
+const label = video?.label ?? pub.shortTitle + " release video";
 ---
-
 <article class="research-feature" id={pub.key}>
-  {
-    pub.video && (
-      <video
-        class="research-video"
-        controls
-        playsinline
-        preload="none"
-        poster={withBase(pub.video.poster)}
-        aria-label={videoLabel}
-      >
-        <source src={withBase(pub.video.src)} type="video/mp4" />
-        <a href={withBase(pub.video.src)}>
-          Watch the {videoLabel}
-        </a>
+  {video && (
+    <div class="film">
+      <video controls playsinline preload="none" poster={withBase(video.poster)} aria-label={label}>
+        <source src={withBase(video.src)} type="video/mp4" />
+        <a href={withBase(video.src)}>Watch the {label}</a>
       </video>
-    )
-  }
-  <div class="research-copy">
-    <p class="project-meta"><span>{pub.topic}</span><span>{pub.year}</span></p>
-    <h3>
-      <a
-        href={pub.links?.paper ?? pub.links?.project}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={pub.title}>{pub.shortTitle}</a
-      >
-    </h3>
-    <p class="project-impact">{pub.impact}</p>
-    <p class="project-summary">{pub.summary}</p>
-    <div class="project-credit">
-      <span>{pub.contribution}</span><span aria-hidden="true">·</span><span
-        >{pub.venue} {pub.year}</span
-      >
-      <details class="author-details">
-        <summary>{pub.authorLabel ?? "All authors"}</summary><p set:html={renderInline(pub.authors)} />
-      </details>
+      <button hidden class="play" type="button" aria-label={"Play " + label}>
+        <span class="play-label"><i aria-hidden="true"></i>{video.duration}</span>
+      </button>
     </div>
-    <div class="project-links">
-      {
-        links.map(([key, href]) => (
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {names[key]} <span aria-hidden="true">↗</span>
-          </a>
-        ))
-      }
-    </div>
+  )}
+  <div class="project-heading">
+    <h3><a href={pub.links?.project ?? pub.links?.paper} title={pub.title} target="_blank" rel="noopener noreferrer">{pub.shortTitle}</a></h3>
+    <span>{pub.contribution}</span>
+  </div>
+  <p class="project-summary">{pub.summary}</p>
+  <div class="project-links">
+    {Object.entries(pub.links ?? {}).map(([key, href]) => (
+      <a href={href} target="_blank" rel="noopener noreferrer">{names[key]}<span aria-hidden="true">↗</span></a>
+    ))}
+    <details class="author-details">
+      <summary>{pub.authorLabel ?? "Authors"}</summary>
+      <p set:html={renderInline(pub.authors)} />
+    </details>
   </div>
 </article>
+<script>
+  const films = document.querySelectorAll<HTMLVideoElement>(".film video");
+  for (const video of films) {
+    const button = video.parentElement!.querySelector("button")!;
+    video.controls = false;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      button.hidden = true;
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      video.play().catch(() => {
+        // If playback is blocked, restore the poster and let the visitor retry.
+        video.controls = false;
+        button.hidden = false;
+        button.focus({ preventScroll: true });
+      });
+    });
+    video.addEventListener("play", () => {
+      for (const other of films) if (other !== video) other.pause();
+    });
+    video.addEventListener("ended", () => {
+      video.controls = false;
+      button.hidden = false;
+      video.load();
+    });
+  }
+</script>
